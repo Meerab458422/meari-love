@@ -1,0 +1,189 @@
+[10:47 PM, 7/16/2026] 👑꧁༺『𝔅𝔦𝔩𝔞𝔩』༻꧂👑: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <!-- Tailwind CSS for beautiful styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FBF3E9;
+            overflow: hidden;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Heart falling animation */
+        @keyframes fall {
+            0% { transf…
+[11:00 PM, 7/16/2026] 👑꧁༺『𝔅𝔦𝔩𝔞𝔩』༻꧂👑: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <!-- Tailwind CSS for beautiful styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FBF3E9;
+            overflow: hidden;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Heart falling animation */
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        .heart-particle {
+            position: absolute;
+            color: #E28FA0;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-4 relative">
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="absolute inset-0 pointer-events-none z-50"></div>
+
+    <!-- ENVELOPE SCREEN (Step 0) -->
+    <div id="step-0" class="w-[350px] bg-[#FFFBF6] rounded-2xl p-6 shadow-xl text-center cursor-pointer transition-all duration-500 transform hover:scale-105" onclick="goToStep(1)">
+        <div class="w-[140px] h-[90px] bg-[#F1C7D0] rounded-xl mx-auto flex items-center justify-center relative">
+            <!-- Round Gold Seal with "Moti" text inside -->
+            <div class="w-[65px] h-[65px] bg-[#D4AF37] rounded-full border-2 border-white flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
+                <span class="text-white font-bold text-sm tracking-wider serif-font italic">Moti</span>
+            </div>
+        </div>
+        <p class="text-[#7A2E3D] italic mt-6 text-sm">for my love</p>
+        <h1 class="text-[#7A2E3D] text-3xl font-bold mt-2 serif-font">I love you</h1>
+        <p class="text-gray-400 text-sm mt-3">There's a letter waiting inside for you.</p>
+        <p class="text-[#E28FA0] italic text-xs mt-6 animate-pulse">tap the envelope to open it</p>
+    </div>
+
+    <!-- LETTER SCREEN (Step 1) -->
+    <div id="step-1" class="hidden w-[400px] bg-[#FFFBF6] rounded-2xl p-7 shadow-xl">
+        <p class="text-[#E28FA0] italic text-center text-sm">a letter to my love</p>
+        <!-- Typewriter Text -->
+        <div class="text-[#7A2E3D] text-[15px] leading-relaxed mt-6 min-h-[180px] serif-font" id="typewriter-text"></div>
+        <div class="text-center mt-6 hidden" id="next-btn-container">
+            <button onclick="goToStep(2)" class="bg-[#7A2E3D] text-white px-7 py-3 rounded-full hover:bg-[#5f212c] transition-all font-semibold text-sm shadow-md">Read More 💖</button>
+        </div>
+    </div>
+
+    <!-- PROPOSAL SCREEN (Step 2) -->
+    <div id="step-2" class="hidden w-[350px] h-[350px] bg-[#FFFBF6] rounded-2xl p-6 shadow-xl relative flex flex-col justify-between">
+        <div class="text-center">
+            <h2 class="text-[#7A2E3D] text-2xl font-bold serif-font mt-2">will you accept my love?</h2>
+            <p class="text-gray-400 text-xs italic mt-2">Choose wisely — your heart already knows.</p>
+        </div>
+        <div class="text-center mb-16">
+            <p id="hint-text" class="text-[#E28FA0] italic text-sm">Tap the buttons below...</p>
+        </div>
+        <div class="absolute bottom-6 left-6">
+            <button onclick="acceptProposal()" class="bg-[#7A2E3D] text-white px-8 py-3 rounded-full font-bold text-sm shadow-md hover:bg-[#5f212c] transition-all">Yes</button>
+        </div>
+        <!-- Dodging No Button -->
+        <button id="no-btn" onmouseover="dodge()" onclick="dodge()" class="absolute bottom-6 right-6 border border-[#7A2E3D] text-[#7A2E3D] bg-white px-8 py-3 rounded-full font-bold text-sm transition-all duration-200">No</button>
+    </div>
+
+    <!-- SUCCESS SCREEN (Step 3) -->
+    <div id="step-3" class="hidden w-[350px] bg-[#FFFBF6] rounded-2xl p-8 shadow-xl text-center">
+        <div class="flex justify-center gap-2 mb-6 text-[#7A2E3D]">
+            <svg class="w-6 h-6 animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="w-6 h-6 animate-bounce" style="animation-delay: 0.2s" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="w-6 h-6 animate-bounce" style="animation-delay: 0.4s" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h2 class="text-[#7A2E3D] text-3xl font-bold serif-font mb-4">I knew it, my love.</h2>
+        <p class="text-[#7A2E3D] text-[15px] leading-relaxed mb-6">You've just made me the happiest person alive.<br><br>Thank you for choosing my heart.</p>
+        <p class="text-[#E28FA0] italic text-lg serif-font">forever yours</p>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        const letterText = "My dearest love,\n\nFrom the moment you walked into my life, everything felt a little more like poetry.\n\nYour smile has a way of rewriting my worst days into my best ones.\n\nI don't say this lightly, and I don't say it because it's easy — I say it because it's true.\n\nI love you so much. Completely, quietly, and without asking for anything in return.\n\nSo here I am, laying my heart open on this little page...";
+        
+        let currentStep = 0;
+        let noAttempts = 0;
+        const funnyNoTexts = [
+            "wait, come back...",
+            "pretty please? 🥺",
+            "think about it...",
+            "are you absolutely sure? 💔",
+            "just click Yes already! 😂"
+        ];
+
+        function goToStep(step) {
+            document.getElementById(step-${currentStep}).classList.add('hidden');
+            document.getElementById(step-${step}).classList.remove('hidden');
+            currentStep = step;
+
+            if (step === 1) {
+                startTypewriter();
+            }
+        }
+
+        function startTypewriter() {
+            const container = document.getElementById('typewriter-text');
+            let i = 0;
+            container.innerHTML = "";
+            const interval = setInterval(() => {
+                if (i < letterText.length) {
+                    if (letterText[i] === '\n') {
+                        container.innerHTML += '<br>';
+                    } else {
+                        container.innerHTML += letterText[i];
+                    }
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('next-btn-container').classList.remove('hidden');
+                }
+            }, 40);
+        }
+
+        function dodge() {
+            const btn = document.getElementById('no-btn');
+            const hint = document.getElementById('hint-text');
+            
+            // Random positions inside container limits
+            const x = Math.random() * 200 + 10;
+            const y = Math.random() * 200 + 40;
+            
+            btn.style.left = ${x}px;
+            btn.style.top = ${y}px;
+            
+            noAttempts++;
+            hint.innerText = funnyNoTexts[Math.min(noAttempts, funnyNoTexts.length - 1)];
+        }
+
+        function acceptProposal() {
+            goToStep(3);
+            startHeartRain();
+        }
+
+        function startHeartRain() {
+            const container = document.getElementById('confetti-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 5000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
